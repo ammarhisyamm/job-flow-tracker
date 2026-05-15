@@ -1,5 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import {
   LayoutDashboard,
   Briefcase,
   Plus,
@@ -14,7 +15,7 @@ const NAV = [
   { to: "/settings", label: "Settings", icon: Settings },
 ];
 
-export function AppLayout() {
+export function AppLayout({ children }: { children: ReactNode }) {
   const location = useLocation();
   return (
     <div className="flex min-h-screen bg-background text-foreground">
