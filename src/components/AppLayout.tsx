@@ -72,7 +72,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
           </Link>
         </header>
         <div className="px-6 py-8 md:px-10">
-          <Outlet />
+          {children}
         </div>
       </main>
     </div>
