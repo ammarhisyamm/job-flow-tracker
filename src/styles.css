@@ -62,9 +62,21 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.5rem;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.2 0.01 260);
+  --sidebar-bg: oklch(0.985 0.002 260);
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.04), 0 4px 12px oklch(0 0 0 / 0.04);
+  --shadow-card: 0 1px 3px oklch(0 0 0 / 0.05), 0 1px 2px oklch(0 0 0 / 0.03);
+
+  --status-saved: oklch(0.7 0.02 260);
+  --status-applied: oklch(0.62 0.15 250);
+  --status-screening: oklch(0.7 0.13 80);
+  --status-interview: oklch(0.65 0.16 290);
+  --status-test: oklch(0.65 0.14 200);
+  --status-offering: oklch(0.7 0.15 160);
+  --status-rejected: oklch(0.62 0.18 25);
+  --status-accepted: oklch(0.6 0.17 145);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
