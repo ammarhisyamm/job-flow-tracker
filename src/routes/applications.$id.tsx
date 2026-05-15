@@ -147,7 +147,7 @@ function DetailPage() {
             >
               <h2 className="text-sm font-semibold">Status history</h2>
               <ol className="mt-4 space-y-3">
-                {app.history.map((h, i) => (
+                {app.history.map((h: { status: Status; date: string }, i: number) => (
                   <li key={i} className="flex items-center justify-between">
                     <StatusBadge status={h.status} />
                     <span className="text-xs text-muted-foreground">{h.date}</span>
