@@ -1,5 +1,5 @@
-import { Link, Outlet, useLocation } from "@tanstack/react-router";
-import {
+import { Link, useLocation } from "@tanstack/react-router";
+import type { ReactNode } from "react";
   LayoutDashboard,
   Briefcase,
   Plus,
