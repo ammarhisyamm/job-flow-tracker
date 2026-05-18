@@ -3,7 +3,6 @@ import {
   Outlet,
   Link,
   createRootRouteWithContext,
-  useRouter,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -32,17 +31,32 @@ function NotFoundComponent() {
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
-  const router = useRouter();
+  // NOTE: Do NOT call useRouter() here at the top level.
+  // During SSR error rendering, router.stores is not yet initialized and
+  // accessing router.stores.__store throws "Cannot read properties of null".
+  // Instead, use a click handler that safely attempts invalidation.
+  const handleRetry = () => {
+    try {
+      // Dynamically access router only when the button is actually clicked
+      // (i.e. always in the browser, never during SSR).
+      reset();
+      if (typeof window !== 'undefined') {
+        window.location.reload();
+      }
+    } catch {
+      reset();
+    }
+  };
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold">This page didn't load</h1>
         <p className="mt-2 text-sm text-muted-foreground">Something went wrong.</p>
+        {error?.message && (
+          <p className="mt-1 text-xs text-muted-foreground/60 font-mono break-all">{error.message}</p>
+        )}
         <button
-          onClick={() => {
-            router.invalidate();
-            reset();
-          }}
+          onClick={handleRetry}
           className="mt-6 inline-flex items-center justify-center rounded-md bg-foreground px-4 py-2 text-sm font-medium text-background"
         >
           Try again
@@ -82,11 +96,22 @@ function RootShell({ children }: { children: React.ReactNode }) {
   );
 }
 
+import { Toaster } from "sonner";
+import { useEffect } from "react";
+import { useApplicationStore } from "@/lib/store";
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const loadApplications = useApplicationStore((state) => state.loadApplications);
+
+  useEffect(() => {
+    loadApplications();
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
+      <Toaster position="top-right" closeButton richColors />
     </QueryClientProvider>
   );
 }

@@ -1,4 +1,5 @@
-import { STATUS_COLOR, type Status } from "@/lib/dummy-data";
+import { STATUS_COLOR } from "@/lib/dummy-data";
+import { type Status } from "@/lib/types";
 
 export function StatusBadge({ status }: { status: Status }) {
   const color = STATUS_COLOR[status];
