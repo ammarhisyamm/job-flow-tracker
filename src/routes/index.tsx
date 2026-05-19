@@ -95,8 +95,10 @@ function DashboardPage() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
-              <StatCard label="Total" value={total} icon={Briefcase} />
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+              <div className="col-span-2 sm:col-span-1 md:col-span-1">
+                <StatCard label="Total" value={total} icon={Briefcase} />
+              </div>
               <StatCard label="This week" value={thisWeek} icon={CalendarCheck} />
               <StatCard label="Interviews" value={interviews} icon={CalendarCheck} />
               <StatCard label="Rejected" value={rejected} icon={XCircle} />
