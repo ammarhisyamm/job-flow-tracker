@@ -99,6 +99,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 import { Toaster } from "sonner";
 import { useEffect } from "react";
 import { useApplicationStore } from "@/lib/store";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
@@ -112,6 +113,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <Outlet />
       <Toaster position="top-right" closeButton richColors />
+      <SpeedInsights />
     </QueryClientProvider>
   );
 }
