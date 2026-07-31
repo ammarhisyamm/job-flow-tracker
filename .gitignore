@@ -17,9 +17,8 @@ dist-ssr
 *.local
 .env
 
-# Wrangler / Cloudflare
-.wrangler/
-.dev.vars
+# Vercel build output
+.vercel/
 
 # Editor directories and files
 .vscode/*
