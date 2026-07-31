@@ -99,14 +99,32 @@ function RootShell({ children }: { children: React.ReactNode }) {
 import { Toaster } from "sonner";
 import { useEffect } from "react";
 import { useApplicationStore } from "@/lib/store";
+import { useAuthStore } from "@/lib/auth-store";
+import { LoginPage } from "./login";
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const loadApplications = useApplicationStore((state) => state.loadApplications);
+  const user = useAuthStore((state) => state.user);
+  const authLoading = useAuthStore((state) => state.loading);
 
   useEffect(() => {
-    loadApplications();
-  }, []);
+    if (user) {
+      loadApplications();
+    }
+  }, [user, loadApplications]);
+
+  if (authLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent"></div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <LoginPage />;
+  }
 
   return (
     <QueryClientProvider client={queryClient}>

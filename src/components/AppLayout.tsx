@@ -1,5 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { useAuthStore } from "@/lib/auth-store";
 import {
   LayoutDashboard,
   Briefcase,
@@ -17,6 +18,7 @@ const NAV = [
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const location = useLocation();
+  const user = useAuthStore((state) => state.user);
   return (
     <div className="flex min-h-screen bg-background text-foreground pb-16 md:pb-0">
       <aside
@@ -56,6 +58,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
             );
           })}
         </nav>
+
+        <div className="mt-auto px-2 pt-4 text-xs text-muted-foreground truncate">
+          {user?.email ?? ""}
+        </div>
       </aside>
 
       <main className="flex-1 flex flex-col min-h-0">

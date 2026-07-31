@@ -131,14 +131,18 @@ function toDb(app: Partial<JobApplication>): Partial<DbRow> {
 }
 
 // ─── CRUD ────────────────────────────────────────────────────────────────────
-function checkDb() {
+async function checkDb() {
   if (!supabase) {
     throw new Error("Supabase is not initialized. Please ensure VITE_SUPABASE_ANON_KEY starts with 'ey' and restart your server.");
+  }
+  const { data } = await supabase.auth.getSession();
+  if (!data.session) {
+    throw new Error("You must be signed in to access applications.");
   }
 }
 
 export async function fetchApplications(): Promise<JobApplication[]> {
-  checkDb();
+  await checkDb();
   const { data, error } = await (supabase as any)
     .from('applications')
     .select('*')
@@ -151,7 +155,7 @@ export async function fetchApplications(): Promise<JobApplication[]> {
 export async function insertApplication(
   app: Omit<JobApplication, 'id'>
 ): Promise<JobApplication> {
-  checkDb();
+  await checkDb();
   const row = toDb(app);
   const { data, error } = await (supabase as any)
     .from('applications')
@@ -167,7 +171,7 @@ export async function updateApplicationDb(
   id: string,
   updates: Partial<JobApplication>
 ): Promise<JobApplication> {
-  checkDb();
+  await checkDb();
   const row = toDb(updates);
   const { data, error } = await (supabase as any)
     .from('applications')
@@ -181,7 +185,7 @@ export async function updateApplicationDb(
 }
 
 export async function deleteApplicationDb(id: string): Promise<void> {
-  checkDb();
+  await checkDb();
   const { error } = await (supabase as any).from('applications').delete().eq('id', id);
   if (error) throw new Error(error.message);
 }

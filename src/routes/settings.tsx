@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { AppLayout } from '@/components/AppLayout';
 import { STATUSES, STATUS_COLOR } from '@/lib/dummy-data';
 import { useApplicationStore } from '@/lib/store';
+import { useAuthStore } from '@/lib/auth-store';
 import { AiProvider, AiConfig } from '@/lib/types';
 import { aiTestConnection } from '@/lib/ai-service';
 import { toast } from 'sonner';
@@ -78,6 +79,21 @@ function SettingsPage() {
     }
   };
 
+  const user = useAuthStore((state) => state.user);
+  const signOut = useAuthStore((state) => state.signOut);
+  const [signingOut, setSigningOut] = useState(false);
+
+  const handleSignOut = async () => {
+    setSigningOut(true);
+    try {
+      await signOut();
+    } catch (err: any) {
+      toast.error(err?.message ?? 'Sign out failed.');
+    } finally {
+      setSigningOut(false);
+    }
+  };
+
   return (
     <AppLayout>
       <div className="mx-auto max-w-3xl">
@@ -85,6 +101,25 @@ function SettingsPage() {
         <p className="mt-1 text-sm text-muted-foreground">
           Customize how JobTrack looks and behaves
         </p>
+
+        {/* Account */}
+        <section
+          className="mt-6 rounded-xl border bg-card p-6"
+          style={{ boxShadow: 'var(--shadow-card)' }}
+        >
+          <h2 className="text-sm font-semibold">Account</h2>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Signed in as {user?.email ?? 'unknown'}
+          </p>
+          <button
+            onClick={handleSignOut}
+            disabled={signingOut}
+            className="mt-4 inline-flex items-center gap-2 rounded-md bg-destructive/10 px-4 py-2 text-sm font-medium text-destructive hover:bg-destructive/20 disabled:opacity-60"
+          >
+            {signingOut && <Loader2 className="h-4 w-4 animate-spin" />}
+            Sign out
+          </button>
+        </section>
 
         {/* AI Configuration Section Removed */}
 
